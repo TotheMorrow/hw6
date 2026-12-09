@@ -82,9 +82,9 @@ std::set<std::string> boggle(const std::set<std::string>& dict, const std::set<s
 	{
 		for(unsigned int j=0;j<board.size();j++)
 		{
-			boggleHelper(dict, prefix, board, "", result, i, j, 0, 1);
-			boggleHelper(dict, prefix, board, "", result, i, j, 1, 0);
-			boggleHelper(dict, prefix, board, "", result, i, j, 1, 1);
+			boggleHelper(dict, prefix, board, "", result, i, j, 0, 1); // goes right
+			boggleHelper(dict, prefix, board, "", result, i, j, 1, 0); // goes down
+			boggleHelper(dict, prefix, board, "", result, i, j, 1, 1); // goes diagonal
 		}
 	}
 	
@@ -94,6 +94,29 @@ std::set<std::string> boggle(const std::set<std::string>& dict, const std::set<s
 bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>& prefix, const std::vector<std::vector<char> >& board, 
 								   std::string word, std::set<std::string>& result, unsigned int r, unsigned int c, int dr, int dc)
 {
-//add your solution here!
+  if (r >= board.size() || c >= board.size()) {
+    if (dict.find(word) != dict.end()) {
+      result.insert(word);
+      return true;
+    }
+    return false;
+  }
 
+  if (prefix.find(word + board[r][c]) != prefix.end()) {
+    if (boggleHelper(dict, prefix, board, word + board[r][c], result, r + dr * 1, c + dc * 1, dr, dc) == false) {
+      if (dict.find(word + board[r][c]) != dict.end()) {
+        result.insert(word + board[r][c]);
+        return true;
+      }
+      return false;
+    }
+  } else {
+    if (dict.find(word + board[r][c]) != dict.end()) {
+      result.insert(word + board[r][c]);
+      return true;
+    }
+    return false;
+  }
+
+  return true;
 }
